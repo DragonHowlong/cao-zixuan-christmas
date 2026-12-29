@@ -5018,13 +5018,10 @@ if(texture2D(uWindowMask,vWindowUv).g<.25)discard;`)},v.customProgramCacheKey=()
   Object.defineProperty(window,'WinterLetter',{value:{getState:()=>structuredClone(state),exportHTML,getStats:()=>({scene,editorOpen,open:cardOpen,viewing,giftFlow:giftFlow?.getStats(),paused:tree.paused,elapsed:tree.elapsed,save:fileSave.getStats(),music:{enabled:state.music,playing:!!musicTimer&&audio?.state==='running',context:audio?.state||'unavailable'},viewport:viewport.getStats(),photoCount:photoImages.filter(Boolean).length,photoUpload:photoUpload.getStats(),storageProblem,pointCount:tree.points.length,treeRender:tree.getStats?.()||{renderer:'Canvas2D'},cardRender:cardHost?.getStats()}),seek:(t,clock)=>tree.seek(t,clock)},writable:false});
 })();
 </script>
-<p id="dear-you-credit" style="position:fixed;left:12px;bottom:8px;z-index:20;margin:0;font-size:12px;color:rgba(255,255,255,.72);">Dear You · 冬日来信 — SteinaGate · <a href="https://github.com/SteinaGate/dear-you" style="color:inherit">https://github.com/SteinaGate/dear-you</a></p>
-<style id="cao-mobile-tune">
-#cao-name{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Noto Serif SC",serif !important;font-weight:400;}
+<style id="cao-mobile-credit">
 @media (max-width:820px){
-  #cao-name{left:28px !important;top:146px !important;font-size:18px !important;letter-spacing:.14em !important;}
   #dear-you-credit{left:12px !important;right:12px !important;bottom:76px !important;max-width:calc(100vw - 24px);line-height:1.35;font-size:11px !important;}
 }
 </style>
-<p id="cao-name" style="position:fixed;left:calc(6.8% + 18px);top:calc(13.6% + 72px);margin:0;color:#f4efe6;font-size:clamp(24px,3.3vw,46px);letter-spacing:.18em;z-index:20;pointer-events:none;font-family:'Songti SC','STSong','Noto Serif SC',serif;">曹梓萱</p>
+<p id="dear-you-credit" style="position:fixed;left:12px;bottom:8px;z-index:20;margin:0;font-size:12px;color:rgba(255,255,255,.72);">Dear You · 冬日来信 — SteinaGate · <a href="https://github.com/SteinaGate/dear-you" style="color:inherit">https://github.com/SteinaGate/dear-you</a></p>
 </body></html>
