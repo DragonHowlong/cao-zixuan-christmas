@@ -156,10 +156,11 @@
     // Narrower bright crown, shoulders that swell, base still open. Not a screen-wide straight triangle.
     // Fuller shoulders and open base, shorter body so it is not a tall straight triangle.
     // Rounded plump crown and shoulders, full belly, open base. Curved sides, not a straight triangle.
-    // Pointed tip, then rounded plump shoulders and a full belly, open base.
-    const tip = Math.pow(yNorm, 1.35);
-    const swell = Math.pow(Math.sin(Math.min(1, yNorm / 0.94) * Math.PI * 0.5), 0.58);
-    return 0.012 + 1.16 * (0.22 * tip + 0.84 * swell);
+    // Pointed narrow tip, then rounded plump shoulders and a full belly, open base.
+    if (yNorm < 0.16) return 0.012 + 1.15 * yNorm;
+    const u = (yNorm - 0.16) / 0.84;
+    const swell = Math.pow(Math.sin(Math.min(1, u / 0.96) * Math.PI * 0.5), 0.62);
+    return 0.196 + 1.02 * swell;
   }
 
   function buildParticles() {
@@ -629,7 +630,7 @@
     ctx.strokeStyle = "rgba(255, 226, 188, 0.85)";
     ctx.lineWidth = Math.max(0.8, r * 0.07);
     ctx.beginPath();
-    ctx.moveTo(0, -r * 1.22);
+    ctx.moveTo(0, -r * 1.55);
     ctx.quadraticCurveTo(r * 0.12, -r * 0.98, 0, -r * 0.78);
     ctx.stroke();
 
@@ -886,7 +887,7 @@
       grd.addColorStop(0.55, "rgba(255, 186, 186," + (0.42 * ba).toFixed(3) + ")");
       grd.addColorStop(1, "rgba(255, 170, 176,0)");
       ctx.strokeStyle = grd;
-      ctx.lineWidth = 0.7 + (ph % 1) * 0.6;
+      ctx.lineWidth = 1.05 + (ph % 1) * 0.7;
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(c.x, c.y);
